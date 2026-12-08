@@ -29,8 +29,11 @@ is the median of the 3 passes. Resize is timed to the first fully painted frame 
 
 ## Reproducing
 
-Clone [`loopui`](https://github.com/rodrigonso/loopui) beside this repo (or pass `-LoopUIRoot PATH`
-/ install the `loopui` CLI on `PATH`):
+See [gui-bench/README.md](gui-bench/README.md#prerequisites) for the prerequisites. In short:
+Windows 11 22H2 or later, Visual Studio with C++, LLVM, Rust through rustup, and
+[`loopui`](https://github.com/rodrigonso/loopui) v0.5.1 cloned and built beside this repo (or pass
+`-LoopUIRoot PATH` / install the `loopui` CLI on `PATH`). The upstream apps come from
+[`zortax/gui-bench`](https://github.com/zortax/gui-bench), pinned to commit `09e4a1f`:
 
 ```powershell
 # Builds LoopUI + fat-LTO stripped Rust apps and editions + win_bench.exe, runs all 48 cells
@@ -40,3 +43,7 @@ Clone [`loopui`](https://github.com/rodrigonso/loopui) beside this repo (or pass
 # Regenerate the 3 retina PNG charts from gui-bench/results/raw.jsonl
 .\gui-bench\charts.ps1
 ```
+
+## License
+
+Apache-2.0. See [LICENSE](LICENSE). Parts are derived from [`zortax/gui-bench`](https://github.com/zortax/gui-bench); see [NOTICE](NOTICE).

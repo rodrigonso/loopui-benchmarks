@@ -1,0 +1,12 @@
+LoopUI Benchmarks
+Copyright 2026 Rodrigo Mascarenhas
+
+This product includes work derived from gui-bench by zortax
+(https://github.com/zortax/gui-bench), licensed under the Apache License, Version 2.0:
+
+- gui-bench/loopui_app/src/spec.h is a C++ port of apps/shared/dashboard.rs.
+- The layout checks in gui-bench/runner/win_bench.cpp (APP_CHECKS and LIST_CHECKS) are ported
+  from runner/src/dashboard.rs.
+
+The benchmark builds the upstream gui-bench apps from a clone that isn't included in this
+repository.

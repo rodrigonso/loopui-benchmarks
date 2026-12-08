@@ -46,10 +46,20 @@ if (-not $NoBuild -and (-not $loopuiCli -or -not (Test-Path $loopuiCli))) {
 }
 
 if (-not $NoBuild) {
+    # The zortax/gui-bench commit these results were measured against.
+    $upstreamCommit = '09e4a1f269d30d9da650fa128af787999839e935'
     if (-not (Test-Path $upstream)) {
-        Write-Host 'Cloning zortax/gui-bench...'
-        git clone --depth 1 https://github.com/zortax/gui-bench.git $upstream
-        if ($LASTEXITCODE) { throw 'git clone failed' }
+        Write-Host "Cloning zortax/gui-bench at $($upstreamCommit.Substring(0, 7))..."
+        git init --quiet $upstream
+        git -C $upstream remote add origin https://github.com/zortax/gui-bench.git
+        git -C $upstream fetch --quiet --depth 1 origin $upstreamCommit
+        if ($LASTEXITCODE) { throw 'git fetch of zortax/gui-bench failed' }
+        git -C $upstream checkout --quiet FETCH_HEAD
+        if ($LASTEXITCODE) { throw 'git checkout of zortax/gui-bench failed' }
+    }
+    $upstreamHead = git -C $upstream rev-parse HEAD
+    if ($upstreamHead -ne $upstreamCommit) {
+        throw "upstream/ is at $upstreamHead, not the pinned $upstreamCommit. Delete gui-bench\upstream and run again."
     }
 
     # Patch iced's Linux-only application_id field if needed for Windows compilation.

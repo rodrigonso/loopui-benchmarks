@@ -20,6 +20,27 @@ Results: [results/results.md](results/results.md). Aggregated per-cell JSONL (me
 with each probe's min/max across passes): [results/raw.jsonl](results/raw.jsonl). Individual
 passes: `results/run1`–`run3`.
 
+## Prerequisites
+
+- Windows 11 22H2 or later, ideally with a 120 Hz display. The harness asks Windows Graphics
+  Capture for every refresh, which older Windows versions cap at 60 Hz.
+- Visual Studio 2022 or later with the **Desktop development with C++** workload and a Windows SDK.
+- LLVM at `C:\Program Files\LLVM`. The harness builds `win_bench.exe` with its `clang-cl`.
+- Rust through [rustup](https://rustup.rs). The upstream apps pin their toolchain in
+  `rust-toolchain.toml`, and rustup installs it on the first build.
+- Git and Microsoft Edge. Edge renders the PNG charts.
+- [`loopui`](https://github.com/rodrigonso/loopui) cloned beside this repo at the benchmarked
+  release, with its CLI built:
+
+  ```powershell
+  git clone --branch v0.5.1 https://github.com/rodrigonso/loopui.git
+  cd loopui
+  .\tools\build.ps1 -Configuration Debug
+  ```
+
+`run.ps1` clones [`zortax/gui-bench`](https://github.com/zortax/gui-bench) at the pinned commit
+`09e4a1f` into `upstream/` on its first run.
+
 ## Running
 
 ```powershell
@@ -79,7 +100,7 @@ natively on Windows (`runner/win_bench.cpp`):
   using LoopUI's built-in components (`TextInput`, `Toggle`, `Checkbox`, `SegmentedButton`,
   `Button`, `DropdownMenu`, `Spinner`, `ListView`).
 - `runner/win_bench.cpp` — Standalone Win32 + D3D11 + WGC external benchmark harness.
-- `upstream/` — Shallow clone of `zortax/gui-bench` (gitignored).
+- `upstream/` — Shallow clone of `zortax/gui-bench` at the pinned commit (gitignored).
 - `run.ps1` — Builds every app and edition, and runs the matrix for each pass.
 - `aggregate.ps1` — Combines the passes into the median-of-passes `results/raw.jsonl`.
 - `summarize.ps1` / `charts.ps1` — Markdown report and PNG charts.
