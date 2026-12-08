@@ -1,0 +1,6 @@
+{
+    "app": "LoopUIGuiBench",
+    "sdk": {
+        "path": "../../../loopui"
+    }
+}

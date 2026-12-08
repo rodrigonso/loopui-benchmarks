@@ -1,0 +1,12 @@
+**/upstream/
+**/build/
+**/target/
+*.exe
+*.obj
+*.pdb
+*.bmp
+**/results/raw_tmp*
+**/results/diag_*
+**/results/smoke_*
+**/results/loopui_verify.png
+**/results/*.log
